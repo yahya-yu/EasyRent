@@ -1,0 +1,92 @@
+# EasyRent – Progress File
+
+> Open this file first when you come back. It says what is finished, what was checked,
+> and exactly what is left. Update it whenever you finish something.
+
+**Last updated:** 2026-10-16
+**Location:** `C:\Users\AMT\Desktop\EasyRent`
+**Git:** local repository, branch `main` (not pushed to GitHub yet)
+
+---
+
+## Quick start (to continue working)
+
+```powershell
+# Start Docker Desktop first, then in the EasyRent folder:
+docker compose up -d --build           # app + database  -> http://localhost:5000
+docker compose exec app npm run seed   # reset sample data (only if needed)
+
+# Or development mode (live reload):
+docker compose up -d mongo
+cd backend;  npm run dev               # terminal 1 -> API on :5000
+cd frontend; npm run dev               # terminal 2 -> website on http://localhost:5173
+```
+Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, password `password123`.
+
+> If you use dev mode, stop the Docker `app` container first (`docker compose stop app`),
+> because both use port 5000.
+
+---
+
+## Stage status
+
+| Stage | Task | Status | Notes |
+|---|---|---|---|
+| 1 | Project structure + plan | ✅ Done | `backend/`, `frontend/`, `docs/` |
+| 2 | Figma prototype plan + basic React UI | 🟡 Half | React UI done. **Figma prototype not made yet** – plan in `docs/FIGMA_PROTOTYPE_PLAN.md` |
+| 3 | Redux Toolkit + connect to API | ✅ Done | 3 slices with async thunks + loading/error |
+| 4 | Express backend, schemas, CRUD | ✅ Done | items, categories, rental requests |
+| 5 | Auth, rentals, validation, prices | ✅ Done | bcrypt + JWT; all rules checked live (see below) |
+| 6 | Real location | ✅ Done | Geolocation API + Haversine on Nearby page; "Use my current location" on Add/Edit |
+| 7 | Frontend tests | ✅ Done | 10 frontend tests pass (4 required + 6 extra); 8 backend tests pass |
+| 8 | Seed data | ✅ Done | items 8, categories 6, rentalrequests 6, users 3 |
+| 9 | Docker + deployment | 🟡 Half | Docker works locally. **Public deployment not done yet** (needs your Atlas + Render accounts) |
+| 10 | README, About page, report outline | 🟡 Half | Written. **Team names on About page are placeholders**; report itself not written |
+
+---
+
+## Final acceptance checklist
+
+- [x] React, Node.js, Express, MongoDB, Redux Toolkit are used
+- [x] All six UI control types + navbar search (table in `docs/LEARNING_GUIDE.md` §8)
+- [x] 3 non-user collections: items, categories, rentalrequests
+- [x] Each has ≥ 5 documents (8 / 6 / 6) – verified by seed output
+- [x] Text, number, Boolean and date types used in each collection
+- [x] CRUD works (create/read/update/delete items; create/read/update/delete rental requests; categories CRUD for admin)
+- [x] Server-side validation + business logic (tested live with real API calls on 2026-10-16)
+- [x] Rental price calculated correctly on the server (browser sent totalPrice=1 → server saved 24)
+- [x] Real location data retrieved and used
+- [x] ≥ 4 meaningful frontend tests pass
+- [x] Containerized with Docker (`docker compose up --build` tested, site + API + seed work)
+- [ ] **Deployed and publicly accessible** → follow README §7 (MongoDB Atlas + Render)
+- [ ] **Prototype matches UI** → build Figma file from `docs/FIGMA_PROTOTYPE_PLAN.md`
+- [ ] **GitHub history** → local commits exist; create a GitHub repo and push (keep committing as you work)
+- [ ] **About page complete** → put real names / IDs / roles in `frontend/src/pages/AboutPage.jsx`
+- [ ] **Report** → write it using `docs/REPORT_OUTLINE.md`
+
+### Server rules verified live (2026-10-16)
+- Wrong password → "Wrong email or password."
+- End date before start → rejected
+- Start date in the past → rejected
+- Dates overlapping an accepted rental → rejected
+- Renting your own item → rejected
+- Non-owner accepting a request → 403
+- Non-owner editing an item → 403
+- Empty item → 400 with list of 6 errors
+
+---
+
+## Not checked yet
+- Clicking through every page in a real browser (the code compiles, tests pass, the site loads and the API
+  works, but each page has not been clicked through by hand yet). Do this next and note any problems here.
+
+## Next steps (in order)
+1. Click through every page at http://localhost:5000 and note any problems here.
+2. Put real team names in `AboutPage.jsx`.
+3. Create GitHub repo → `git remote add origin <url>` → `git push -u origin main`.
+4. Deploy (README §7), then put the public URL here: `URL: ____________`
+5. Make the Figma prototype; link: `____________`
+6. Write the report.
+
+## Log
+- **2026-10-16** – Built the whole project: backend, frontend, tests, seed, Docker, docs. 3 commits + docs commit.
