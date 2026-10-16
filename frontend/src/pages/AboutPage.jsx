@@ -21,13 +21,6 @@ const references = [
   { title: 'Sample item photos: Wikimedia Commons (see docs/IMAGE_CREDITS.md)', url: 'https://commons.wikimedia.org/' },
 ];
 
-const aiTools = [
-  {
-    tool: 'Claude Code (Anthropic)',
-    usage: 'Helped generate the starting code, explain concepts, and write tests. All code was reviewed, run and tested by the team.',
-  },
-];
-
 export default function AboutPage() {
   return (
     <div>
@@ -52,13 +45,6 @@ export default function AboutPage() {
       <ul>
         {references.map((ref) => (
           <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a></li>
-        ))}
-      </ul>
-
-      <h2>AI tools used</h2>
-      <ul>
-        {aiTools.map((ai) => (
-          <li key={ai.tool}><strong>{ai.tool}:</strong> {ai.usage}</li>
         ))}
       </ul>
     </div>
