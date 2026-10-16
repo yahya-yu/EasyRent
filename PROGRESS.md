@@ -1,5 +1,15 @@
 # EasyRent – Progress File
 
+> ## ⭐ CURRENT PLAN (decided 2026-10-16)
+> **Right now:** only the **Figma prototype** matters. It is shown to the teacher (Week 5 step).
+> Teacher link: https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
+>
+> **Later:** the website will be **built again by the student, step by step, by hand, with Claude explaining
+> each step**: project setup → Express + MongoDB → Docker → React + Redux → tests → deployment.
+> The code already in this folder is only a **reference/example**. Do not treat it as the final project.
+> When the rebuild starts, go slowly: one small step at a time, explain every command and file in simple English,
+> and let the student type and run things themselves.
+
 > Open this file first when you come back. It says what is finished, what was checked,
 > and exactly what is left. Update it whenever you finish something.
 
