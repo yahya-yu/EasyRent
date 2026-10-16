@@ -20,24 +20,28 @@
   https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi/EasyRent-Prototype and
   https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi/EasyRent-Prototype?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
   ("...TAi" in the link is just Figma's random file ID, not "AI".)
-- Pages: **"iPhone (402 × 874)"** (first page, main one) and **"Desktop (1440 wide)"**.
+- Pages: **"Desktop (1440 wide)"** (website version, first page again since 2026-10-16) and **"iPhone (402 × 874)"**.
+- Desktop teacher link: https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=2-54&starting-point-node-id=2-54&scaling=scale-down
 - 11 screens: Home, Browse, Item Details, Add Item, Edit Item, My Listings, Rental Requests, Login, Register,
   Nearby, About. No cover page. Flow starts on "1 · Home".
 - Kept **low detail on purpose** (brief only asks for "main screens and user flows"; the final UI is checked
   against it):
   - Only **one item (Canon EOS 250D Camera)** appears everywhere: one card on Home / Browse / Nearby,
     one row in My Listings, one incoming + one sent request, Edit screen shows the camera.
-  - No footers, no exact location numbers, About screen shows only the 2 team cards.
+  - No footers, no exact location numbers.
+  - About screen (both pages) restored: intro sentence, 2 team cards with roles, "Technologies we will use"
+    list, "AI tools we will use" (Claude and ChatGPT).
 - Logged-in user in the prototype: **Yahya**; the other user: **Khalid**.
 - About screen: **2 students** ("Student Name" placeholders). Roles: Backend + Docker/deployment, and
-  Frontend + testing + Figma. No AI section in Figma (the AI line is on the website and told to the teacher).
+  Frontend + testing + Figma. AI section is back in Figma (future tense) at the owner's request.
 - Link check done: 0 broken links, all screens reachable.
-- Small known issues (fix by hand in Figma if wanted):
-  - Edit screen "Condition" has **Good** selected, Details says **Like New** → click "Like New".
-  - Desktop "4 · Add Item": the grey "No GPS location..." text runs past the form edge.
-  - Text font is Inter (Arial isn't available inside Figma).
+- **Design (since 2026-10-16): "Soft & Friendly"** – lavender/purple/mint, Nunito font, pill buttons,
+  side menu on desktop. Details in the Log at the bottom. The rebuilt website must use the same look.
+- Small known issue: Edit screen "Condition" has **Good** selected, Details says **Like New** (not fixed yet).
 
 **Still to decide / do next time**
+0. Look at the new design together; change anything you don't like. Decide which link goes to the teacher
+   (desktop or phone – both links are above).
 1. Real names for the 2 team cards (are they Yahya and Khalid?) → update Figma + website About page.
 2. Start rebuilding the website step by step (see CURRENT PLAN above).
 3. Later: GitHub, deployment, report.
@@ -168,3 +172,16 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
 - **2026-10-16** – Figma: About has 2 students (not 3); AI tools named "Claude and ChatGPT" on the website.
   Figma reduced to **only the camera item** on every screen (other 7 items removed from cards, listings,
   requests; Edit screen shows the camera). Plan recorded: show prototype now, rebuild website step by step later.
+- **2026-10-16** – At the owner's request: Desktop (website) page moved back to first place, and the About
+  screens (desktop + phone) got back the intro, team roles, technologies list and AI tools section.
+- **2026-10-16** – **Figma redesigned in a "Soft & Friendly" style** (to look unique, not like other projects),
+  on both Desktop and iPhone pages:
+  - Colors: lavender `#EDE9FE` / page `#F5F3FF`, purple `#7C3AED` (buttons, links), mint `#D1FAE5` / `#059669`
+    (prices, "Add an item" card), dark text `#1E1B4B`, rose `#E11D48` (danger). Font: **Nunito**.
+  - Pill-shaped buttons, rounded inputs (12) and cards (20) with a soft purple shadow, no card borders.
+  - Desktop: **side menu on the left** (logo, search, links, "Hi, Yahya" + Logout at the bottom) instead of a top bar.
+    Phone: lavender header with rounded bottom.
+  - Home: "Hi Yahya, what do you want to rent today?" on a lavender→mint gradient + dashed mint "Add an item" card.
+  - The current page is highlighted in the menu on every screen. "No GPS location..." text shortened (overflow fixed).
+  - Link check: desktop 115 links, phone 114, 0 broken, all 11 screens reachable on both pages.
+  - When the website is rebuilt, use these colors/font so it matches the prototype.
