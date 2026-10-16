@@ -106,6 +106,7 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   tables turn into cards using `data-label`). Open on a phone on the same Wi-Fi: `http://<PC IP>:5000`
   (today the PC IP was 192.168.100.118). The Nearby page needs HTTPS on a phone, so it will only work there
   after the site is deployed.
-- **2026-10-16** – "AI tools used" section: **kept on the website** About page, **removed from Figma**
-  (both About screens), as the owner asked. AI use is also declared to the teacher in person and in the
-  report (section 12 of `docs/REPORT_OUTLINE.md`).
+- **2026-10-16** – About page simplified: Team (name + role), "Technologies we used" (plain list, no links),
+  and a short "AI tools used" sentence. Figma About screens use the **future tense** ("Technologies we will
+  use", "We will use AI...") because the prototype is the plan made before building. AI use is also declared
+  to the teacher in person and in the report (section 12 of `docs/REPORT_OUTLINE.md`).

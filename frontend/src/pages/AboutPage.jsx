@@ -7,22 +7,16 @@ const developers = [
   { name: 'Student 3 Name', role: 'Testing, Docker and deployment' },
 ];
 
-const references = [
-  { title: 'React documentation', url: 'https://react.dev/' },
-  { title: 'Redux Toolkit documentation', url: 'https://redux-toolkit.js.org/' },
-  { title: 'Express.js documentation', url: 'https://expressjs.com/' },
-  { title: 'MongoDB / Mongoose documentation', url: 'https://mongoosejs.com/docs/' },
-  { title: 'MDN – Geolocation API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API' },
-  { title: 'Vitest documentation', url: 'https://vitest.dev/' },
-  { title: 'Docker documentation', url: 'https://docs.docker.com/' },
-  { title: 'Item photos: Wikimedia Commons', url: 'https://commons.wikimedia.org/' },
-];
-
-const aiTools = [
-  {
-    tool: 'Claude Code (Anthropic)',
-    usage: 'Helped generate the starting code, explain concepts, and write tests. All code was reviewed, run and tested by the team.',
-  },
+const technologies = [
+  'React',
+  'Redux Toolkit',
+  'Node.js and Express',
+  'MongoDB (Mongoose)',
+  'Browser Geolocation API',
+  'Vitest and React Testing Library',
+  'Docker',
+  'Figma (prototype)',
+  'Item photos from Wikimedia Commons',
 ];
 
 export default function AboutPage() {
@@ -40,19 +34,18 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <h2>External references</h2>
+      <h2>Technologies we used</h2>
       <ul>
-        {references.map((ref) => (
-          <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a></li>
+        {technologies.map((tech) => (
+          <li key={tech}>{tech}</li>
         ))}
       </ul>
 
       <h2>AI tools used</h2>
-      <ul>
-        {aiTools.map((ai) => (
-          <li key={ai.tool}><strong>{ai.tool}:</strong> {ai.usage}</li>
-        ))}
-      </ul>
+      <p>
+        We used AI (Claude by Anthropic) to help us write and understand the code.
+        We reviewed, ran and tested all the code ourselves.
+      </p>
     </div>
   );
 }
