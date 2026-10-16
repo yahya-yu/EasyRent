@@ -2,9 +2,8 @@
 // TODO (students): replace the names and roles below with your real team details.
 
 const developers = [
-  { name: 'Student 1 Name', role: 'Backend (Express, MongoDB, validation)' },
-  { name: 'Student 2 Name', role: 'Frontend (React, Redux Toolkit, CSS)' },
-  { name: 'Student 3 Name', role: 'Testing, Docker and deployment' },
+  { name: 'Student 1 Name', role: 'Backend (Express, MongoDB), Docker and deployment' },
+  { name: 'Student 2 Name', role: 'Frontend (React, Redux Toolkit, CSS), testing and Figma prototype' },
 ];
 
 const technologies = [
@@ -43,7 +42,7 @@ export default function AboutPage() {
 
       <h2>AI tools used</h2>
       <p>
-        We used AI (Claude by Anthropic) to help us write and understand the code.
+        We used AI (Claude and ChatGPT) to help us write and understand the code.
         We reviewed, ran and tested all the code ourselves.
       </p>
     </div>
