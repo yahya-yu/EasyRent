@@ -99,3 +99,10 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
 - **2026-10-16** – Built the clickable Figma prototype: 11 screens, shared components (navbar, buttons, inputs,
   item card), real photos, 47 click links, starts at "1 · Home". The Figma Starter plan allows only about 6
   Claude-to-Figma actions per month, and all 6 were used today. Small Figma edits should be done by hand.
+- **2026-10-16** – Sample users renamed to **Yahya** (yahya@easyrent.com) and **Khalid** (khalid@easyrent.com),
+  in the website and in Figma.
+- **2026-10-16** – Added an "iPhone (402 × 874)" page in Figma: 11 phone screens with status bar, fixed navbar,
+  scrolling, 47 links. Made the real website phone-friendly to match it (CSS in `App.css` under "Phones";
+  tables turn into cards using `data-label`). Open on a phone on the same Wi-Fi: `http://<PC IP>:5000`
+  (today the PC IP was 192.168.100.118). The Nearby page needs HTTPS on a phone, so it will only work there
+  after the site is deployed.
