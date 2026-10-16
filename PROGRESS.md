@@ -113,4 +113,7 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
 - **2026-10-16** – Figma is presented to the teacher as a **design plan** (the website may change later).
   Added a "0 · Prototype cover" screen on both pages ("PROTOTYPE · DESIGN PLAN" + Start button); the flow now
   starts there. Link check on both pages: 0 broken links, all 11 screens reachable.
+  Later simplified on purpose (the brief only asks for "main screens and user flows", and the final UI is
+  checked against the prototype): cover shows only "PROTOTYPE / EasyRent / Start", About shows only the team,
+  footers and exact Nearby location text removed. The website keeps its full About page.
   Teacher link (phone): https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=24-536&starting-point-node-id=24-536&scaling=scale-down
