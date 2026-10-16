@@ -106,7 +106,6 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   tables turn into cards using `data-label`). Open on a phone on the same Wi-Fi: `http://<PC IP>:5000`
   (today the PC IP was 192.168.100.118). The Nearby page needs HTTPS on a phone, so it will only work there
   after the site is deployed.
-- **2026-10-16** – Removed the "AI tools used" section from the About page (website + both Figma pages).
-  The owner says the teacher wants AI use declared **in person**. It must still go in the report
-  (section 12 of `docs/REPORT_OUTLINE.md`). The pasted course guidelines also listed "AI tools used" on the
-  About page, so check the handbook / ask the teacher; restoring it is quick.
+- **2026-10-16** – "AI tools used" section: **kept on the website** About page, **removed from Figma**
+  (both About screens), as the owner asked. AI use is also declared to the teacher in person and in the
+  report (section 12 of `docs/REPORT_OUTLINE.md`).

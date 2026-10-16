@@ -30,7 +30,7 @@ The course needs a clickable prototype (Figma or similar). Build these frames at
 | 8 | Login | email, password, Login button, link to Register | Login → 1 |
 | 9 | Register | name, email, password, Register | Register → 1 |
 | 10 | Nearby | "Find items near me" button, radius dropdown, cards with "2.3 km away" | card → 3 |
-| 11 | About | team cards, references list (AI use is declared to the teacher in person and in the report) | – |
+| 11 | About | team cards, references list (the website also shows "AI tools used"; the prototype leaves it out) | – |
 
 ## Steps in Figma
 1. Create a file "EasyRent Prototype". Add the colors above as styles.
