@@ -110,3 +110,7 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   and a short "AI tools used" sentence. Figma About screens use the **future tense** ("Technologies we will
   use", "We will use AI...") because the prototype is the plan made before building. AI use is also declared
   to the teacher in person and in the report (section 12 of `docs/REPORT_OUTLINE.md`).
+- **2026-10-16** – Figma is presented to the teacher as a **design plan** (the website may change later).
+  Added a "0 · Prototype cover" screen on both pages ("PROTOTYPE · DESIGN PLAN" + Start button); the flow now
+  starts there. Link check on both pages: 0 broken links, all 11 screens reachable.
+  Teacher link (phone): https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=24-536&starting-point-node-id=24-536&scaling=scale-down
