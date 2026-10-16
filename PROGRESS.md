@@ -116,4 +116,5 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   Later simplified on purpose (the brief only asks for "main screens and user flows", and the final UI is
   checked against the prototype): cover shows only "PROTOTYPE / EasyRent / Start", About shows only the team,
   footers and exact Nearby location text removed. The website keeps its full About page.
-  Teacher link (phone): https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=24-536&starting-point-node-id=24-536&scaling=scale-down
+  Cover screen later removed at the owner's request; the flow starts on "1 · Home" again.
+  Teacher link (phone): https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
