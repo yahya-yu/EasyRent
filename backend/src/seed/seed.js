@@ -38,10 +38,10 @@ async function seed() {
 
   console.log('Creating users...');
   const passwordHash = await bcrypt.hash('password123', 10);
-  const [admin, sara, ali] = await User.create([
+  const [admin, khalid, yahya] = await User.create([
     { name: 'Admin', email: 'admin@easyrent.com', passwordHash, role: 'admin' },
-    { name: 'Sara Al-Harthi', email: 'sara@easyrent.com', passwordHash },
-    { name: 'Ali Al-Balushi', email: 'ali@easyrent.com', passwordHash },
+    { name: 'Khalid', email: 'khalid@easyrent.com', passwordHash },
+    { name: 'Yahya', email: 'yahya@easyrent.com', passwordHash },
   ]);
 
   console.log('Creating categories...');
@@ -55,49 +55,49 @@ async function seed() {
       name: 'Canon EOS 250D Camera', description: 'DSLR camera with an 18-55mm lens, charger and bag.',
       category: 'Cameras', pricePerDay: 8, condition: 'Like New', isAvailable: true,
       imageUrl: '/images/camera.jpg',
-      locationName: 'Al Khuwair, Muscat', latitude: 23.5957, longitude: 58.4209, ownerId: sara._id,
+      locationName: 'Al Khuwair, Muscat', latitude: 23.5957, longitude: 58.4209, ownerId: khalid._id,
     },
     {
       name: 'Mountain Bike', description: '21-speed mountain bike with helmet included.',
       category: 'Bicycles', pricePerDay: 4, condition: 'Good', isAvailable: true,
       imageUrl: '/images/bike.jpg',
-      locationName: 'Qurum, Muscat', latitude: 23.6139, longitude: 58.4795, ownerId: ali._id,
+      locationName: 'Qurum, Muscat', latitude: 23.6139, longitude: 58.4795, ownerId: yahya._id,
     },
     {
       name: 'Electric Drill Set', description: 'Cordless drill with two batteries and 30 drill bits.',
       category: 'Tools', pricePerDay: 3, condition: 'Good', isAvailable: true,
       imageUrl: '/images/drill.jpg',
-      locationName: 'Al Seeb, Muscat', latitude: 23.6703, longitude: 58.1891, ownerId: sara._id,
+      locationName: 'Al Seeb, Muscat', latitude: 23.6703, longitude: 58.1891, ownerId: khalid._id,
     },
     {
       name: 'Folding Tables (set of 4)', description: 'Plastic folding tables, good for parties and events.',
       category: 'Furniture', pricePerDay: 6, condition: 'Fair', isAvailable: true,
       imageUrl: '/images/tables.jpg',
-      locationName: 'Ruwi, Muscat', latitude: 23.5880, longitude: 58.5450, ownerId: ali._id,
+      locationName: 'Ruwi, Muscat', latitude: 23.5880, longitude: 58.5450, ownerId: yahya._id,
     },
     {
       name: '4-Person Camping Tent', description: 'Waterproof tent, easy to set up in 10 minutes.',
       category: 'Camping', pricePerDay: 5, condition: 'Like New', isAvailable: true,
       imageUrl: '/images/tent.jpg',
-      locationName: 'Al Amerat, Muscat', latitude: 23.5280, longitude: 58.4980, ownerId: sara._id,
+      locationName: 'Al Amerat, Muscat', latitude: 23.5280, longitude: 58.4980, ownerId: khalid._id,
     },
     {
       name: 'HD Projector', description: 'Full HD projector with HDMI cable and a 100 inch screen.',
       category: 'Electronics', pricePerDay: 7, condition: 'Good', isAvailable: true,
       imageUrl: '/images/projector.jpg',
-      locationName: 'Al Khoudh, Muscat', latitude: 23.6033, longitude: 58.1680, ownerId: ali._id,
+      locationName: 'Al Khoudh, Muscat', latitude: 23.6033, longitude: 58.1680, ownerId: yahya._id,
     },
     {
       name: 'Camera Tripod', description: 'Aluminium tripod, 160 cm, works with phones and cameras.',
       category: 'Cameras', pricePerDay: 1.5, condition: 'New', isAvailable: true,
       imageUrl: '/images/tripod.jpg',
-      locationName: 'Bausher, Muscat', latitude: 23.5770, longitude: 58.3990, ownerId: ali._id,
+      locationName: 'Bausher, Muscat', latitude: 23.5770, longitude: 58.3990, ownerId: yahya._id,
     },
     {
       name: 'Aluminium Step Ladder', description: 'Aluminium step ladder with 5 steps. Currently being repaired.',
       category: 'Tools', pricePerDay: 2, condition: 'Fair', isAvailable: false,
       imageUrl: '/images/ladder.jpg',
-      locationName: 'Nizwa', latitude: 22.9333, longitude: 57.5333, ownerId: sara._id,
+      locationName: 'Nizwa', latitude: 22.9333, longitude: 57.5333, ownerId: khalid._id,
     },
   ]);
 
@@ -111,12 +111,12 @@ async function seed() {
   const [camera, bike, drill, tables, tent, projector] = items;
   // [item, renter, start offset in days, end offset in days, status]
   const requestPlan = [
-    [camera, ali, 3, 6, 'accepted'],
-    [bike, sara, 2, 4, 'pending'],
-    [drill, ali, 5, 7, 'rejected'],
-    [tables, sara, 10, 11, 'accepted'],
-    [tent, ali, 14, 18, 'pending'],
-    [projector, sara, 7, 8, 'pending'],
+    [camera, yahya, 3, 6, 'accepted'],
+    [bike, khalid, 2, 4, 'pending'],
+    [drill, yahya, 5, 7, 'rejected'],
+    [tables, khalid, 10, 11, 'accepted'],
+    [tent, yahya, 14, 18, 'pending'],
+    [projector, khalid, 7, 8, 'pending'],
   ];
 
   await RentalRequest.create(
@@ -141,7 +141,7 @@ async function seed() {
   console.log('  rentalrequests: ', await RentalRequest.countDocuments());
   console.log('  users:          ', await User.countDocuments());
   console.log('\nLogin with any of these (password: password123):');
-  console.log(`  ${admin.email} (admin), ${sara.email}, ${ali.email}`);
+  console.log(`  ${admin.email} (admin), ${khalid.email}, ${yahya.email}`);
 
   await mongoose.disconnect();
 }

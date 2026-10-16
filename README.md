@@ -89,8 +89,8 @@ The Vite dev server forwards every `/api/...` call to `http://localhost:5000` (s
 
 | Email | Password | Notes |
 |---|---|---|
-| sara@easyrent.com | password123 | owns camera, drill, tent, ladder |
-| ali@easyrent.com | password123 | owns bike, tables, projector, tripod |
+| khalid@easyrent.com | password123 | owns camera, drill, tent, ladder |
+| yahya@easyrent.com | password123 | owns bike, tables, projector, tripod |
 | admin@easyrent.com | password123 | admin (can manage categories through the API) |
 
 ## 4. Run the tests

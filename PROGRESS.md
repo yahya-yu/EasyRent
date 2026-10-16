@@ -21,7 +21,7 @@ docker compose up -d mongo
 cd backend;  npm run dev               # terminal 1 -> API on :5000
 cd frontend; npm run dev               # terminal 2 -> website on http://localhost:5173
 ```
-Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, password `password123`.
+Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, password `password123`.
 
 > If you use dev mode, stop the Docker `app` container first (`docker compose stop app`),
 > because both use port 5000.
