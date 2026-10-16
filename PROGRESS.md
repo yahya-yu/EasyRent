@@ -90,3 +90,6 @@ Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, passwor
 
 ## Log
 - **2026-10-16** – Built the whole project: backend, frontend, tests, seed, Docker, docs. 3 commits + docs commit.
+- **2026-10-16** – Replaced random sample pictures (tent showed a mountain) with real matching photos from
+  Wikimedia Commons, stored in `frontend/public/images/`. Credits in `docs/IMAGE_CREDITS.md`. Ladder renamed
+  "Aluminium Step Ladder" to match its photo. All 8 images checked: load with status 200.

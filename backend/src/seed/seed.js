@@ -48,54 +48,55 @@ async function seed() {
   await Category.create(categoryData);
 
   console.log('Creating items...');
+  // Images are stored in frontend/public/images (credits: docs/IMAGE_CREDITS.md).
   // Sample coordinates are real places in Muscat, Oman.
   const items = await Item.create([
     {
       name: 'Canon EOS 250D Camera', description: 'DSLR camera with an 18-55mm lens, charger and bag.',
       category: 'Cameras', pricePerDay: 8, condition: 'Like New', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/camera/600/400',
+      imageUrl: '/images/camera.jpg',
       locationName: 'Al Khuwair, Muscat', latitude: 23.5957, longitude: 58.4209, ownerId: sara._id,
     },
     {
       name: 'Mountain Bike', description: '21-speed mountain bike with helmet included.',
       category: 'Bicycles', pricePerDay: 4, condition: 'Good', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/bike/600/400',
+      imageUrl: '/images/bike.jpg',
       locationName: 'Qurum, Muscat', latitude: 23.6139, longitude: 58.4795, ownerId: ali._id,
     },
     {
       name: 'Electric Drill Set', description: 'Cordless drill with two batteries and 30 drill bits.',
       category: 'Tools', pricePerDay: 3, condition: 'Good', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/drill/600/400',
+      imageUrl: '/images/drill.jpg',
       locationName: 'Al Seeb, Muscat', latitude: 23.6703, longitude: 58.1891, ownerId: sara._id,
     },
     {
       name: 'Folding Tables (set of 4)', description: 'Plastic folding tables, good for parties and events.',
       category: 'Furniture', pricePerDay: 6, condition: 'Fair', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/tables/600/400',
+      imageUrl: '/images/tables.jpg',
       locationName: 'Ruwi, Muscat', latitude: 23.5880, longitude: 58.5450, ownerId: ali._id,
     },
     {
       name: '4-Person Camping Tent', description: 'Waterproof tent, easy to set up in 10 minutes.',
       category: 'Camping', pricePerDay: 5, condition: 'Like New', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/tent/600/400',
+      imageUrl: '/images/tent.jpg',
       locationName: 'Al Amerat, Muscat', latitude: 23.5280, longitude: 58.4980, ownerId: sara._id,
     },
     {
       name: 'HD Projector', description: 'Full HD projector with HDMI cable and a 100 inch screen.',
       category: 'Electronics', pricePerDay: 7, condition: 'Good', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/projector/600/400',
+      imageUrl: '/images/projector.jpg',
       locationName: 'Al Khoudh, Muscat', latitude: 23.6033, longitude: 58.1680, ownerId: ali._id,
     },
     {
       name: 'Camera Tripod', description: 'Aluminium tripod, 160 cm, works with phones and cameras.',
       category: 'Cameras', pricePerDay: 1.5, condition: 'New', isAvailable: true,
-      imageUrl: 'https://picsum.photos/seed/tripod/600/400',
+      imageUrl: '/images/tripod.jpg',
       locationName: 'Bausher, Muscat', latitude: 23.5770, longitude: 58.3990, ownerId: ali._id,
     },
     {
-      name: 'Aluminium Ladder', description: '3 metre ladder. Currently being repaired.',
+      name: 'Aluminium Step Ladder', description: 'Aluminium step ladder with 5 steps. Currently being repaired.',
       category: 'Tools', pricePerDay: 2, condition: 'Fair', isAvailable: false,
-      imageUrl: 'https://picsum.photos/seed/ladder/600/400',
+      imageUrl: '/images/ladder.jpg',
       locationName: 'Nizwa', latitude: 22.9333, longitude: 57.5333, ownerId: sara._id,
     },
   ]);

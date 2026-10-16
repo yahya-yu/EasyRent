@@ -18,7 +18,7 @@ const references = [
   { title: 'Vitest documentation', url: 'https://vitest.dev/' },
   { title: 'React Testing Library documentation', url: 'https://testing-library.com/docs/react-testing-library/intro/' },
   { title: 'Docker documentation', url: 'https://docs.docker.com/' },
-  { title: 'Sample item images: Lorem Picsum', url: 'https://picsum.photos/' },
+  { title: 'Sample item photos: Wikimedia Commons (see docs/IMAGE_CREDITS.md)', url: 'https://commons.wikimedia.org/' },
 ];
 
 const aiTools = [
