@@ -39,9 +39,9 @@ export default function MyListingsPage() {
             {myItems.map((item) => (
               <tr key={item._id}>
                 <td><Link to={`/items/${item._id}`}>{item.name}</Link></td>
-                <td>{item.category}</td>
-                <td>{formatPrice(item.pricePerDay)}</td>
-                <td>{item.isAvailable ? 'Yes' : 'No'}</td>
+                <td data-label="Category">{item.category}</td>
+                <td data-label="Price / day">{formatPrice(item.pricePerDay)}</td>
+                <td data-label="Available">{item.isAvailable ? 'Yes' : 'No'}</td>
                 <td className="actions">
                   <Link to={`/items/${item._id}/edit`} className="button button-light">Edit</Link>
                   <button className="button-danger" onClick={() => handleDelete(item)}>Delete</button>

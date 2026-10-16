@@ -43,10 +43,10 @@ export default function RentalRequestsPage() {
             {incomingRequests.map((request) => (
               <tr key={request._id}>
                 <td><Link to={`/items/${request.itemId?._id}`}>{request.itemId?.name}</Link></td>
-                <td>{request.renterId?.name}</td>
-                <td>{formatDate(request.startDate)} → {formatDate(request.endDate)}</td>
-                <td>{formatPrice(request.totalPrice)}</td>
-                <td><StatusBadge status={request.status} /></td>
+                <td data-label="Renter">{request.renterId?.name}</td>
+                <td data-label="Dates">{formatDate(request.startDate)} → {formatDate(request.endDate)}</td>
+                <td data-label="Total">{formatPrice(request.totalPrice)}</td>
+                <td data-label="Status"><StatusBadge status={request.status} /></td>
                 <td className="actions">
                   {request.status === 'pending' && (
                     <>
@@ -78,10 +78,10 @@ export default function RentalRequestsPage() {
             {myRequests.map((request) => (
               <tr key={request._id}>
                 <td><Link to={`/items/${request.itemId?._id}`}>{request.itemId?.name}</Link></td>
-                <td>{request.ownerId?.name}</td>
-                <td>{formatDate(request.startDate)} → {formatDate(request.endDate)}</td>
-                <td>{formatPrice(request.totalPrice)}</td>
-                <td><StatusBadge status={request.status} /></td>
+                <td data-label="Owner">{request.ownerId?.name}</td>
+                <td data-label="Dates">{formatDate(request.startDate)} → {formatDate(request.endDate)}</td>
+                <td data-label="Total">{formatPrice(request.totalPrice)}</td>
+                <td data-label="Status"><StatusBadge status={request.status} /></td>
                 <td className="actions">
                   {request.status === 'pending' && (
                     <button className="button-light" onClick={() => dispatch(cancelRequest(request._id))}>
