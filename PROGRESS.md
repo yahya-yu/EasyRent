@@ -33,7 +33,7 @@ Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, passwor
 | Stage | Task | Status | Notes |
 |---|---|---|---|
 | 1 | Project structure + plan | ✅ Done | `backend/`, `frontend/`, `docs/` |
-| 2 | Figma prototype plan + basic React UI | 🟡 Half | React UI done. **Figma prototype not made yet** – plan in `docs/FIGMA_PROTOTYPE_PLAN.md` |
+| 2 | Figma prototype plan + basic React UI | ✅ Done | React UI + Figma prototype: https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi |
 | 3 | Redux Toolkit + connect to API | ✅ Done | 3 slices with async thunks + loading/error |
 | 4 | Express backend, schemas, CRUD | ✅ Done | items, categories, rental requests |
 | 5 | Auth, rentals, validation, prices | ✅ Done | bcrypt + JWT; all rules checked live (see below) |
@@ -59,7 +59,10 @@ Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, passwor
 - [x] ≥ 4 meaningful frontend tests pass
 - [x] Containerized with Docker (`docker compose up --build` tested, site + API + seed work)
 - [ ] **Deployed and publicly accessible** → follow README §7 (MongoDB Atlas + Render)
-- [ ] **Prototype matches UI** → build Figma file from `docs/FIGMA_PROTOTYPE_PLAN.md`
+- [x] Prototype matches UI → Figma file with all 11 screens + 47 click links: https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi
+  - Small fix to do by hand: on "4 · Add Item" the grey "No GPS location..." text runs past the form edge
+    (click it in Figma and shorten the text, or drag its width smaller)
+  - Figma uses the Inter font (Arial is not available inside Figma); the website uses Arial
 - [ ] **GitHub history** → local commits exist; create a GitHub repo and push (keep committing as you work)
 - [ ] **About page complete** → put real names / IDs / roles in `frontend/src/pages/AboutPage.jsx`
 - [ ] **Report** → write it using `docs/REPORT_OUTLINE.md`
@@ -85,7 +88,7 @@ Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, passwor
 2. Put real team names in `AboutPage.jsx`.
 3. Create GitHub repo → `git remote add origin <url>` → `git push -u origin main`.
 4. Deploy (README §7), then put the public URL here: `URL: ____________`
-5. Make the Figma prototype; link: `____________`
+5. ~~Make the Figma prototype~~ done: https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi
 6. Write the report.
 
 ## Log
@@ -93,3 +96,6 @@ Logins: `sara@easyrent.com` / `ali@easyrent.com` / `admin@easyrent.com`, passwor
 - **2026-10-16** – Replaced random sample pictures (tent showed a mountain) with real matching photos from
   Wikimedia Commons, stored in `frontend/public/images/`. Credits in `docs/IMAGE_CREDITS.md`. Ladder renamed
   "Aluminium Step Ladder" to match its photo. All 8 images checked: load with status 200.
+- **2026-10-16** – Built the clickable Figma prototype: 11 screens, shared components (navbar, buttons, inputs,
+  item card), real photos, 47 click links, starts at "1 · Home". The Figma Starter plan allows only about 6
+  Claude-to-Figma actions per month, and all 6 were used today. Small Figma edits should be done by hand.

@@ -182,5 +182,6 @@ Secrets are only stored in Render / your local `.env` — never in GitHub.
 ## 8. Learning material
 
 - `docs/LEARNING_GUIDE.md` – how React ↔ Express ↔ MongoDB work together, Redux, validation, location, tests.
-- `docs/FIGMA_PROTOTYPE_PLAN.md` – the screens and clicks to build in Figma.
+- `docs/FIGMA_PROTOTYPE_PLAN.md` – the screens and clicks in the prototype.
+- **Figma prototype:** https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi
 - `docs/REPORT_OUTLINE.md` – structure of the 6–10 page report.
