@@ -16,6 +16,10 @@
 - File: https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi
 - Teacher link (phone, opens on Home, fits the screen):
   https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
+- Same links with the file name at the end (also work):
+  https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi/EasyRent-Prototype and
+  https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi/EasyRent-Prototype?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
+  ("...TAi" in the link is just Figma's random file ID, not "AI".)
 - Pages: **"iPhone (402 × 874)"** (first page, main one) and **"Desktop (1440 wide)"**.
 - 11 screens: Home, Browse, Item Details, Add Item, Edit Item, My Listings, Rental Requests, Login, Register,
   Nearby, About. No cover page. Flow starts on "1 · Home".
