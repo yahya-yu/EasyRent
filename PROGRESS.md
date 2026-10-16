@@ -10,6 +10,39 @@
 > When the rebuild starts, go slowly: one small step at a time, explain every command and file in simple English,
 > and let the student type and run things themselves.
 
+## 📍 Where we stopped (2026-10-16)
+
+**Figma prototype – ready to show the teacher**
+- File: https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi
+- Teacher link (phone, opens on Home, fits the screen):
+  https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
+- Pages: **"iPhone (402 × 874)"** (first page, main one) and **"Desktop (1440 wide)"**.
+- 11 screens: Home, Browse, Item Details, Add Item, Edit Item, My Listings, Rental Requests, Login, Register,
+  Nearby, About. No cover page. Flow starts on "1 · Home".
+- Kept **low detail on purpose** (brief only asks for "main screens and user flows"; the final UI is checked
+  against it):
+  - Only **one item (Canon EOS 250D Camera)** appears everywhere: one card on Home / Browse / Nearby,
+    one row in My Listings, one incoming + one sent request, Edit screen shows the camera.
+  - No footers, no exact location numbers, About screen shows only the 2 team cards.
+- Logged-in user in the prototype: **Yahya**; the other user: **Khalid**.
+- About screen: **2 students** ("Student Name" placeholders). Roles: Backend + Docker/deployment, and
+  Frontend + testing + Figma. No AI section in Figma (the AI line is on the website and told to the teacher).
+- Link check done: 0 broken links, all screens reachable.
+- Small known issues (fix by hand in Figma if wanted):
+  - Edit screen "Condition" has **Good** selected, Details says **Like New** → click "Like New".
+  - Desktop "4 · Add Item": the grey "No GPS location..." text runs past the form edge.
+  - Text font is Inter (Arial isn't available inside Figma).
+
+**Still to decide / do next time**
+1. Real names for the 2 team cards (are they Yahya and Khalid?) → update Figma + website About page.
+2. Start rebuilding the website step by step (see CURRENT PLAN above).
+3. Later: GitHub, deployment, report.
+
+**Website reference code (in this folder) – state when we stopped**
+- Works locally with Docker: `docker compose up -d --build` → http://localhost:5000 (phone: http://192.168.100.118:5000 on the same Wi-Fi).
+- 10 frontend + 8 backend tests pass. Phone-friendly CSS added.
+- About page on the website: 2 students, "Technologies we used", "AI tools used (Claude and ChatGPT)".
+
 > Open this file first when you come back. It says what is finished, what was checked,
 > and exactly what is left. Update it whenever you finish something.
 
@@ -107,8 +140,8 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   Wikimedia Commons, stored in `frontend/public/images/`. Credits in `docs/IMAGE_CREDITS.md`. Ladder renamed
   "Aluminium Step Ladder" to match its photo. All 8 images checked: load with status 200.
 - **2026-10-16** – Built the clickable Figma prototype: 11 screens, shared components (navbar, buttons, inputs,
-  item card), real photos, 47 click links, starts at "1 · Home". The Figma Starter plan allows only about 6
-  Claude-to-Figma actions per month, and all 6 were used today. Small Figma edits should be done by hand.
+  item card), real photos, 47 click links, starts at "1 · Home". (Note: the Figma account is on the free
+  Starter plan, which may limit how many Claude-to-Figma edits are allowed per month. So far edits kept working.)
 - **2026-10-16** – Sample users renamed to **Yahya** (yahya@easyrent.com) and **Khalid** (khalid@easyrent.com),
   in the website and in Figma.
 - **2026-10-16** – Added an "iPhone (402 × 874)" page in Figma: 11 phone screens with status bar, fixed navbar,
@@ -128,3 +161,6 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   footers and exact Nearby location text removed. The website keeps its full About page.
   Cover screen later removed at the owner's request; the flow starts on "1 · Home" again.
   Teacher link (phone): https://www.figma.com/proto/wTA7zvpTsNUj2uB84i4TAi?node-id=7-418&starting-point-node-id=7-418&scaling=scale-down
+- **2026-10-16** – Figma: About has 2 students (not 3); AI tools named "Claude and ChatGPT" on the website.
+  Figma reduced to **only the camera item** on every screen (other 7 items removed from cards, listings,
+  requests; Edit screen shows the camera). Plan recorded: show prototype now, rebuild website step by step later.
