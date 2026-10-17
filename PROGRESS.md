@@ -10,7 +10,23 @@
 > When the rebuild starts, go slowly: one small step at a time, explain every command and file in simple English,
 > and let the student type and run things themselves.
 
-## 📍 Where we stopped (2026-10-16)
+## 📍 Where we stopped (2026-10-17) – read this first
+- **Design decision:** keep the purple "Soft & Friendly" Figma design (dark redesign was dropped).
+- **Figma limit:** the free Starter plan's Claude-edit limit is used up. Claude can't change Figma until it
+  resets (probably start of next month) or the plan is upgraded. Small fixes until then: by hand.
+- **Use cases done:** `docs/use-case-diagram.drawio` (open at app.diagrams.net), `docs/use-case-diagram.png`,
+  `docs/USE_CASES.md`. Black and white. 3 actors (Visitor, Renter, Owner), 11 use cases, each linked to a page.
+- **No Admin** in the project (removed). **Rule:** every role/feature must be visible on a page – nothing API-only.
+- Owner/Renter are roles, not accounts: any user who lists an item is its Owner.
+
+**To do next time**
+1. Check Figma "7 · Rental Requests": if "Requests I sent" shows the camera that Yahya owns, change it to
+   another item (you can't rent your own item). Do it by hand.
+2. Fix the Edit Item "Condition" (Good) vs Item Details (Like New) mismatch by hand.
+3. Real names for the 2 team cards; choose desktop or phone link for the teacher.
+4. Start rebuilding the website step by step (without admin).
+
+## 📍 Earlier status (2026-10-16)
 
 **Figma prototype – ready to show the teacher**
 - File: https://www.figma.com/design/wTA7zvpTsNUj2uB84i4TAi
@@ -54,7 +70,7 @@
 > Open this file first when you come back. It says what is finished, what was checked,
 > and exactly what is left. Update it whenever you finish something.
 
-**Last updated:** 2026-10-16
+**Last updated:** 2026-10-17
 **Location:** `C:\Users\AMT\Desktop\EasyRent`
 **Git:** local repository, branch `main` (not pushed to GitHub yet)
 
@@ -185,3 +201,12 @@ Logins: `khalid@easyrent.com` / `yahya@easyrent.com` / `admin@easyrent.com`, pas
   - The current page is highlighted in the menu on every screen. "No GPS location..." text shortened (overflow fixed).
   - Link check: desktop 115 links, phone 114, 0 broken, all 11 screens reachable on both pages.
   - When the website is rebuilt, use these colors/font so it matches the prototype.
+- **2026-10-17** – Tried a "Dark & modern" redesign (black + orange, top navbar). Figma blocked it: the free
+  Starter plan's limit on Claude edits was reached, so nothing changed. Owner then decided to **keep the purple
+  "Soft & Friendly" design**. Note: Claude can't edit Figma again until the Starter limit resets (or the plan is upgraded).
+- **2026-10-17** – Made the **use-case diagram** (`docs/use-case-diagram.drawio` for draw.io, plus `.png` and `.svg`; 3 actors, 11 use cases,
+  2 «include») and written use cases (`docs/USE_CASES.md`), checked against the real backend routes and rules.
+  Goes in report section 4 and can be shown to the teacher with the prototype.
+- **2026-10-17** – **Decision: no Admin in the project.** Removed from the use-case diagram, `docs/USE_CASES.md` and
+  the report outline. Categories are fixed (seed script). When rebuilding the website: no admin role, no category
+  add/edit/delete routes (only GET /api/categories). The reference code still has them – ignore that part.

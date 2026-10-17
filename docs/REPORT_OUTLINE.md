@@ -8,7 +8,7 @@ Fall 2026 · team names + IDs · instructor · date.
 | 1 | Problem statement | People need items for a short time but don't want to buy them. | 0.5 |
 | 2 | Objectives | List, search, request and manage rentals; real location; server-side rules. | 0.5 |
 | 3 | Scope | In scope: the 10 pages. Out of scope: payments, chat, notifications, AI recommendations. | 0.5 |
-| 4 | Use cases | Actors: Visitor, Renter, Owner, Admin. Use-case diagram + 5–6 short use cases (Register, Add item, Search, Request rental, Accept/Reject, Find nearby). | 1.5 |
+| 4 | Use cases | Actors: Visitor, Renter, Owner (no admin: categories are fixed). Use-case diagram + 5–6 short use cases (Register, Add item, Search, Request rental, Accept/Reject, Find nearby). | 1.5 |
 | 5 | System architecture | Diagram: React + Redux → REST API (Express) → MongoDB; Docker container; Render + Atlas. | 1 |
 | 6 | Database design | The 3 collections + users, fields and types (copy table from README), ER diagram with references. | 1 |
 | 7 | Implementation notes | Redux slices, API routes table, validation rules, price formula, overlap check, Geolocation + Haversine, password hashing, JWT. Short code snippets. | 2 |
