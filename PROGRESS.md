@@ -13,12 +13,16 @@
 ## 📍 Week 9 progress check (2026-11-16) – NEWEST, read this first
 - Teacher's milestone (Desktop\p.png): **Week 9 = UI/UX + initial CRUD screens**, 5-min walkthrough in class.
   Next: Week 11 = Redux + backend CRUD · Week 13 = location (LBS) + testing · Week 15 = final + live code + Docker/deploy.
-- Built **`week9-ui-crud/`**: React (Vite) website in the purple Soft & Friendly Figma design, all 11 screens,
-  ONLY item CRUD in React state (trimmed 2026-11-16 so it looks like Week 9, not the whole project; Requests/Login/Register are screens only, Nearby removed until W13). The fuller version is in commit 5173232.
-  Start: `cd week9-ui-crud; npm install; npm run dev` → http://localhost:5173
-- What to show + what to say: `week9-ui-crud/WEEK9-HOW-TO.md`.
-- Still to do: real team names in `week9-ui-crud/src/pages/AboutPage.jsx`.
-- Week 11 plan: add Redux Toolkit + Express/MongoDB to this code (reuse backend ideas from the reference code).
+- Built **`week9-ui-crud/`** in the teacher's book-app style (Desktop\book-app): reactstrap + Bootstrap, Formik + Yup,
+  Redux Toolkit (`slice/itemSlice.jsx`, `store/store.jsx` myStore), folders `comps/ slice/ store/`, React 19 + Vite 8,
+  purple Figma colours in `App.css`. No code comments, no AI mentions.
+- Works: item Create/Read/Update/Delete (Add Item, Browse search, Edit, Delete in My Listings / item page) and
+  Login with yahya@gmail.com / yahya954. Screens only (buttons do nothing): Register, Send Request, Rental Requests
+  Accept/Reject. Nearby = empty page (title only) until Week 13.
+  Start: `cd week9-ui-crud; npm run dev` → http://localhost:5173
+- Presentation guide: `Desktop\Week9-Presentation-Guide.md` (outside the project on purpose).
+- Still to do: real team names in `week9-ui-crud/src/comps/About.jsx`.
+- Week 11 plan: add Express/MongoDB backend and connect the Redux slice to it (same teacher style).
 
 ## 📍 Where we stopped (2026-10-17)
 - **Design decision:** keep the purple "Soft & Friendly" Figma design (dark redesign was dropped).
