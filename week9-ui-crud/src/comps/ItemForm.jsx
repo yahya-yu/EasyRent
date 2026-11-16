@@ -4,8 +4,6 @@ import { Button, FormGroup, Label } from "reactstrap";
 import * as yup from "yup";
 import { categories, conditions } from "../data/sampleData.jsx";
 
-// The same form is used by AddItem and EditItem.
-
 const validationSchema = yup.object({
     name: yup
         .string()

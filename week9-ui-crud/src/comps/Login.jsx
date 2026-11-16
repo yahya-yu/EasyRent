@@ -5,7 +5,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button, Container, FormGroup, Label } from "reactstrap";
 import * as yup from "yup";
 
-// Week 9: one account only (no backend yet).
 const correctEmail = "yahya@gmail.com";
 const correctPassword = "yahya954";
 

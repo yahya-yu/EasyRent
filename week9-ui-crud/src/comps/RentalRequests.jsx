@@ -2,8 +2,6 @@
 import { Badge, Button, Table } from "reactstrap";
 import { sampleRequests } from "../data/sampleData.jsx";
 
-// Screen only for now. Accept / Reject will work in Week 11.
-
 export default function RentalRequests() {
     const statusColor = {
         pending: "warning",

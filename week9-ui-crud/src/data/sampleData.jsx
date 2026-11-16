@@ -1,6 +1,4 @@
 
-// Starting data for Week 9 (no backend yet).
-
 export const currentUser = "Yahya";
 
 export const categories = ["Cameras", "Bicycles", "Tools", "Furniture", "Camping", "Electronics"];

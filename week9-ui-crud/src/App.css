@@ -1,4 +1,3 @@
-/* Purple colours from our Figma prototype, on top of Bootstrap */
 
 body {
     font-family: "Nunito", Arial, sans-serif;
@@ -20,7 +19,6 @@ body {
     text-decoration: none;
 }
 
-/* Purple buttons and menu */
 .btn-primary,
 .nav-pills .nav-link.active {
     background-color: #7C3AED !important;

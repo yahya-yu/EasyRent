@@ -2,8 +2,6 @@
 import { Link } from "react-router-dom";
 import { Button, Container, Form, FormGroup, Input, Label } from "reactstrap";
 
-// Screen only. Register will work in Week 11 with the backend.
-
 export default function Register() {
     return (
         <Container className="col-md-6 col-lg-4 mt-5">

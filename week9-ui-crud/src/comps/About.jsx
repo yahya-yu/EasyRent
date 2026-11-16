@@ -1,7 +1,6 @@
 
 import { Card, CardBody, CardText, CardTitle, Col, Row } from "reactstrap";
 
-// TODO: put your real names here.
 const team = [
     { name: "Student 1 Name", role: "Backend and Docker" },
     { name: "Student 2 Name", role: "Frontend, testing and Figma" },
