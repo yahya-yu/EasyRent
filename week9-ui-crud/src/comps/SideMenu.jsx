@@ -16,6 +16,9 @@ export default function SideMenu() {
                     <NavLink tag={RouterLink} to="/browse">Browse</NavLink>
                 </NavItem>
                 <NavItem>
+                    <NavLink tag={RouterLink} to="/nearby">Nearby</NavLink>
+                </NavItem>
+                <NavItem>
                     <NavLink tag={RouterLink} to="/items/new">Add Item</NavLink>
                 </NavItem>
                 <NavItem>

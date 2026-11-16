@@ -14,6 +14,7 @@ import RentalRequests from "./comps/RentalRequests";
 import Login from "./comps/Login";
 import Register from "./comps/Register";
 import About from "./comps/About";
+import Nearby from "./comps/Nearby";
 
 function App() {
     return (
@@ -27,6 +28,7 @@ function App() {
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/browse" element={<BrowseItems />} />
+                        <Route path="/nearby" element={<Nearby />} />
                         <Route path="/items/new" element={<AddItem />} />
                         <Route path="/items/:id" element={<ItemDetails />} />
                         <Route path="/items/:id/edit" element={<EditItem />} />
