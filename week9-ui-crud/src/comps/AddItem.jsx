@@ -29,7 +29,7 @@ export default function AddItem() {
         };
 
         dispatch(addItem(newItem));
-        navigate("/items/" + newItem.id);
+        navigate("/my-listings");
     };
 
     return (
