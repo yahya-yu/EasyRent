@@ -19,7 +19,7 @@ export default function EditItem() {
 
     const handleSave = (values) => {
         dispatch(updateItem(values));
-        navigate("/my-listings");
+        navigate("/items/" + item.id);
     };
 
     return (

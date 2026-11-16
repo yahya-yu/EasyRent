@@ -19,7 +19,7 @@ export default function ItemDetails() {
 
     const handleDelete = () => {
         dispatch(deleteItem(item.id));
-        navigate("/my-listings");
+        navigate("/browse");
     };
 
     return (

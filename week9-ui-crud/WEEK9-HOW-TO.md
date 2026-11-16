@@ -13,10 +13,11 @@ Bootstrap + reactstrap, Formik + Yup, Redux Toolkit (slice + store), folders `co
 |---|---|---|
 | 1 | Home | "Same design as our Figma prototype, built with Bootstrap and reactstrap." |
 | 2 | Browse: search "camera", pick a category | "READ – items come from the Redux store with useSelector." |
-| 3 | Add Item: click Publish empty → red errors, then fill in → Publish | "CREATE – Formik + Yup check the form, then dispatch(addItem)." |
-| 4 | My Listings → Edit → change price → Save | "UPDATE – dispatch(updateItem)." |
-| 5 | My Listings → Delete | "DELETE – dispatch(deleteItem)." |
-| 6 | Rental Requests, Login, Register | "These screens are ready; they connect to the backend in Week 11." |
+| 3 | Add Item: click Publish empty → red errors, then fill in → Publish (opens the new item) | "CREATE – Formik + Yup check the form, then dispatch(addItem)." |
+| 4 | Open one of Yahya’s items (e.g. Mountain Bike) → Edit → change price → Save | "UPDATE – dispatch(updateItem)." |
+| 5 | Same item → Delete (goes back to Browse, item is gone) | "DELETE – dispatch(deleteItem)." |
+| 6 | Login with yahya@gmail.com / yahya954 (wrong password → error) | "Form checks with Formik + Yup." |
+| 7 | Nearby, My Listings, Rental Requests, Register | "These screens come in the next weeks." |
 
 ## Where things are
 | File | Like in book-app |
@@ -24,7 +25,6 @@ Bootstrap + reactstrap, Formik + Yup, Redux Toolkit (slice + store), folders `co
 | `src/slice/itemSlice.jsx` – addItem, updateItem, deleteItem | `bookSlice.jsx` |
 | `src/store/store.jsx` – myStore | `store.jsx` |
 | `src/comps/ItemForm.jsx` + `AddItem.jsx` – Formik form | `AddBook.jsx` |
-| `src/comps/MyListings.jsx` – table + Delete | `ViewBook.jsx` |
 | `src/main.jsx` – StrictMode + Provider | `main.jsx` |
 | `src/App.jsx` – layout + pages (React Router) | `App.jsx` |
 | `src/App.css` – purple colours from Figma | – |
