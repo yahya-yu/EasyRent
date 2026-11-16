@@ -1,7 +1,7 @@
 {
-  "name": "easyrent-week9",
-  "version": "1.0.0",
+  "name": "easyrent",
   "private": true,
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,12 +9,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "@reduxjs/toolkit": "^2.13.0",
+    "bootstrap": "^5.3.8",
+    "formik": "^2.4.9",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-redux": "^9.3.0",
+    "react-router-dom": "^7.18.5",
+    "reactstrap": "^9.2.3",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.0"
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.3.0"
   }
 }
