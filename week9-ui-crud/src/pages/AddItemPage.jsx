@@ -1,11 +1,9 @@
 // Add Item (CREATE).
 import { useNavigate } from 'react-router-dom';
 import ItemForm from '../components/ItemForm.jsx';
-import LoginNeeded from '../components/LoginNeeded.jsx';
 
-export default function AddItemPage({ user, onAdd }) {
+export default function AddItemPage({ onAdd }) {
   const navigate = useNavigate();
-  if (!user) return <LoginNeeded />;
 
   function handleSave(item) {
     onAdd(item);

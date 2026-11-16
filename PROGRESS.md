@@ -14,7 +14,7 @@
 - Teacher's milestone (Desktop\p.png): **Week 9 = UI/UX + initial CRUD screens**, 5-min walkthrough in class.
   Next: Week 11 = Redux + backend CRUD · Week 13 = location (LBS) + testing · Week 15 = final + live code + Docker/deploy.
 - Built **`week9-ui-crud/`**: React (Vite) website in the purple Soft & Friendly Figma design, all 11 screens,
-  CRUD for items and rental requests in React state + localStorage (no backend/Redux yet, on purpose). No admin.
+  ONLY item CRUD in React state (trimmed 2026-11-16 so it looks like Week 9, not the whole project; Requests/Login/Register are screens only, Nearby removed until W13). The fuller version is in commit 5173232.
   Start: `cd week9-ui-crud; npm install; npm run dev` → http://localhost:5173
 - What to show + what to say: `week9-ui-crud/WEEK9-HOW-TO.md`.
 - Still to do: real team names in `week9-ui-crud/src/pages/AboutPage.jsx`.
