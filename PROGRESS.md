@@ -10,7 +10,17 @@
 > When the rebuild starts, go slowly: one small step at a time, explain every command and file in simple English,
 > and let the student type and run things themselves.
 
-## 📍 Where we stopped (2026-10-17) – read this first
+## 📍 Week 9 progress check (2026-11-16) – NEWEST, read this first
+- Teacher's milestone (Desktop\p.png): **Week 9 = UI/UX + initial CRUD screens**, 5-min walkthrough in class.
+  Next: Week 11 = Redux + backend CRUD · Week 13 = location (LBS) + testing · Week 15 = final + live code + Docker/deploy.
+- Built **`week9-ui-crud/`**: React (Vite) website in the purple Soft & Friendly Figma design, all 11 screens,
+  CRUD for items and rental requests in React state + localStorage (no backend/Redux yet, on purpose). No admin.
+  Start: `cd week9-ui-crud; npm install; npm run dev` → http://localhost:5173
+- What to show + what to say: `week9-ui-crud/WEEK9-HOW-TO.md`.
+- Still to do: real team names in `week9-ui-crud/src/pages/AboutPage.jsx`.
+- Week 11 plan: add Redux Toolkit + Express/MongoDB to this code (reuse backend ideas from the reference code).
+
+## 📍 Where we stopped (2026-10-17)
 - **Design decision:** keep the purple "Soft & Friendly" Figma design (dark redesign was dropped).
 - **Figma limit:** the free Starter plan's Claude-edit limit is used up. Claude can't change Figma until it
   resets (probably start of next month) or the plan is upgraded. Small fixes until then: by hand.
