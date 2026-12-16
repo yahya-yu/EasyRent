@@ -1,8 +1,12 @@
 
+import { useEffect } from "react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { Button, FormGroup, Label } from "reactstrap";
+import { useDispatch, useSelector } from "react-redux";
+import { Alert, Button, FormGroup, Label, Spinner } from "reactstrap";
 import * as yup from "yup";
-import { categories, conditions } from "../data/sampleData.jsx";
+import { getCategoriesThunk } from "../slice/itemSlice.jsx";
+
+const conditions = ["New", "Like New", "Good", "Fair"];
 
 const validationSchema = yup.object({
     name: yup
@@ -32,21 +36,37 @@ const validationSchema = yup.object({
 });
 
 export default function ItemForm({ initialValues, buttonText, onSave }) {
+    const categories = useSelector((state) => state.myitem.categories);
+    const { isLoading, isError, message } = useSelector((state) => state.myitem);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(getCategoriesThunk());
+    }, [dispatch]);
+
     const handleSubmit = (values) => {
         onSave({
-            ...values,
             name: values.name.trim(),
+            description: values.description.trim(),
+            category: values.category,
             pricePerDay: Number(values.pricePerDay),
+            condition: values.condition,
+            isAvailable: values.isAvailable,
+            locationName: values.locationName.trim(),
+            imageUrl: values.imageUrl,
         });
     };
 
     return (
         <Formik
             initialValues={initialValues}
+            enableReinitialize
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
         >
             <Form className="card p-4">
+                {isError && <Alert color="danger">{message}</Alert>}
+
                 <FormGroup>
                     <Label for="name">Item Name</Label>
                     <Field id="name" name="name" type="text" className="form-control" />
@@ -64,7 +84,7 @@ export default function ItemForm({ initialValues, buttonText, onSave }) {
                     <Field id="category" name="category" as="select" className="form-control">
                         <option value="">Select category</option>
                         {categories.map((category) => (
-                            <option key={category} value={category}>{category}</option>
+                            <option key={category._id} value={category.name}>{category.name}</option>
                         ))}
                     </Field>
                     <ErrorMessage name="category" component="p" className="text-danger" />
@@ -106,7 +126,7 @@ export default function ItemForm({ initialValues, buttonText, onSave }) {
 
                 <FormGroup>
                     <Button color="primary" type="submit">
-                        {buttonText}
+                        {isLoading ? <Spinner size="sm" /> : buttonText}
                     </Button>
                 </FormGroup>
             </Form>

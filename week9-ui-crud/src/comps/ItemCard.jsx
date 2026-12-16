@@ -4,7 +4,7 @@ import { Badge, Card, CardBody, CardImg, CardText, CardTitle } from "reactstrap"
 
 export default function ItemCard({ item }) {
     return (
-        <Card tag={Link} to={"/items/" + item.id} className="h-100 text-decoration-none">
+        <Card tag={Link} to={"/items/" + item._id} className="h-100 text-decoration-none">
             {item.imageUrl ? (
                 <CardImg top src={item.imageUrl} alt={item.name} />
             ) : (

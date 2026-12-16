@@ -1,14 +1,23 @@
 
-import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
 import { Container } from "reactstrap";
-import { addItem } from "../slice/itemSlice.jsx";
-import { currentUser } from "../data/sampleData.jsx";
+import { addItemThunk, resetItemStatus } from "../slice/itemSlice.jsx";
 import ItemForm from "./ItemForm";
 
 export default function AddItem() {
+    const currentUser = useSelector((state) => state.user.currentUser);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        dispatch(resetItemStatus());
+    }, [dispatch]);
+
+    if (!currentUser.userName) {
+        return <p>Please <Link to="/login">login</Link> to add an item.</p>;
+    }
 
     const initialValues = {
         name: "",
@@ -21,15 +30,14 @@ export default function AddItem() {
         imageUrl: "",
     };
 
-    const handleSave = (values) => {
-        const newItem = {
+    const handleSave = async (values) => {
+        const result = await dispatch(addItemThunk({
             ...values,
-            id: Date.now(),
-            owner: currentUser,
-        };
-
-        dispatch(addItem(newItem));
-        navigate("/my-listings");
+            owner: currentUser.userName,
+        }));
+        if (addItemThunk.fulfilled.match(result)) {
+            navigate("/my-listings");
+        }
     };
 
     return (

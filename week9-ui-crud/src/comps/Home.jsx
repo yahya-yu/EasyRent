@@ -1,17 +1,24 @@
 
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { Button, Col, Row } from "reactstrap";
-import { currentUser } from "../data/sampleData.jsx";
+import { getItemsThunk } from "../slice/itemSlice.jsx";
 import ItemCard from "./ItemCard";
 
 export default function Home() {
     const myItems = useSelector((state) => state.myitem.items);
+    const currentUser = useSelector((state) => state.user.currentUser);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(getItemsThunk());
+    }, [dispatch]);
 
     return (
         <div>
             <div className="hero p-5 mb-4">
-                <h1 className="fw-bold">Hi {currentUser}, what do you want to rent today?</h1>
+                <h1 className="fw-bold">Hi {currentUser.userName || "there"}, what do you want to rent today?</h1>
                 <p>Rent cameras, bikes, tools and more from people near you.</p>
                 <Button tag={Link} to="/browse" color="primary">Browse Items</Button>
             </div>
@@ -24,7 +31,7 @@ export default function Home() {
             <h3 className="mb-3">Recently Added</h3>
             <Row>
                 {myItems.slice(0, 4).map((item) => (
-                    <Col key={item.id} sm="6" lg="3" className="mb-4">
+                    <Col key={item._id} sm="6" lg="3" className="mb-4">
                         <ItemCard item={item} />
                     </Col>
                 ))}

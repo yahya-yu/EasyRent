@@ -1,26 +1,56 @@
 
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Button, Card, CardBody, CardImg, Col, FormGroup, Input, Label, Row, Table } from "reactstrap";
-import { deleteItem } from "../slice/itemSlice.jsx";
-import { currentUser } from "../data/sampleData.jsx";
+import { Alert, Button, Card, CardBody, CardImg, Col, FormGroup, Input, Label, Row, Spinner, Table } from "reactstrap";
+import { deleteItemThunk, loadItemThunk } from "../slice/itemSlice.jsx";
+import { addRequestThunk, resetRequestStatus } from "../slice/requestSlice.jsx";
 
 export default function ItemDetails() {
     const { id } = useParams();
-    const myItems = useSelector((state) => state.myitem.items);
+    const item = useSelector((state) => state.myitem.itemToEdit);
+    const itemState = useSelector((state) => state.myitem);
+    const requestState = useSelector((state) => state.request);
+    const currentUser = useSelector((state) => state.user.currentUser);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [startDate, setStartDate] = useState("");
+    const [endDate, setEndDate] = useState("");
 
-    const item = myItems.find((item) => item.id === Number(id));
+    useEffect(() => {
+        dispatch(resetRequestStatus());
+        dispatch(loadItemThunk(id));
+    }, [dispatch, id]);
 
-    if (!item) {
+    if (itemState.isError && !item) {
         return <p>Item not found.</p>;
     }
 
-    const handleDelete = () => {
-        dispatch(deleteItem(item.id));
-        navigate("/my-listings");
+    if (!item || item._id !== id) {
+        return <p>Loading...</p>;
+    }
+
+    const handleDelete = async () => {
+        const result = await dispatch(deleteItemThunk({ itemId: item._id, owner: currentUser.userName }));
+        if (deleteItemThunk.fulfilled.match(result)) {
+            navigate("/my-listings");
+        }
     };
+
+    const handleRequest = async () => {
+        const result = await dispatch(addRequestThunk({
+            itemId: item._id,
+            renter: currentUser.userName,
+            startDate,
+            endDate,
+        }));
+        if (addRequestThunk.fulfilled.match(result)) {
+            setStartDate("");
+            setEndDate("");
+        }
+    };
+
+    const today = new Date().toISOString().slice(0, 10);
 
     return (
         <Row>
@@ -51,10 +81,16 @@ export default function ItemDetails() {
 
             <Col lg="4">
                 <Card className="p-4">
-                    {item.owner === currentUser ? (
+                    {!currentUser.userName ? (
+                        <div>
+                            <h4>Request to Rent</h4>
+                            <p>Please <Link to="/login">login</Link> to rent this item.</p>
+                        </div>
+                    ) : item.owner === currentUser.userName ? (
                         <div>
                             <h4>This is your item</h4>
-                            <Button tag={Link} to={"/items/" + item.id + "/edit"} color="primary" className="me-2">
+                            {itemState.isError && <Alert color="danger">{itemState.message}</Alert>}
+                            <Button tag={Link} to={"/items/" + item._id + "/edit"} color="primary" className="me-2">
                                 Edit
                             </Button>
                             <Button color="danger" onClick={handleDelete}>
@@ -64,15 +100,31 @@ export default function ItemDetails() {
                     ) : (
                         <div>
                             <h4>Request to Rent</h4>
+                            {requestState.isError && <Alert color="danger">{requestState.message}</Alert>}
+                            {requestState.isSuccess && <Alert color="success">{requestState.message}</Alert>}
                             <FormGroup>
-                                <Label>Start Date</Label>
-                                <Input type="date" />
+                                <Label for="startDate">Start Date</Label>
+                                <Input
+                                    id="startDate"
+                                    type="date"
+                                    min={today}
+                                    value={startDate}
+                                    onChange={(e) => setStartDate(e.target.value)}
+                                />
                             </FormGroup>
                             <FormGroup>
-                                <Label>End Date</Label>
-                                <Input type="date" />
+                                <Label for="endDate">End Date</Label>
+                                <Input
+                                    id="endDate"
+                                    type="date"
+                                    min={startDate || today}
+                                    value={endDate}
+                                    onChange={(e) => setEndDate(e.target.value)}
+                                />
                             </FormGroup>
-                            <Button color="primary">Send Request</Button>
+                            <Button color="primary" onClick={handleRequest}>
+                                {requestState.isLoading ? <Spinner size="sm" /> : "Send Request"}
+                            </Button>
                         </div>
                     )}
                 </Card>

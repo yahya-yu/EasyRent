@@ -1,16 +1,29 @@
 
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { Button, Table } from "reactstrap";
-import { deleteItem } from "../slice/itemSlice.jsx";
-import { currentUser } from "../data/sampleData.jsx";
+import { Alert, Button, Table } from "reactstrap";
+import { deleteItemThunk, itemsByUserThunk } from "../slice/itemSlice.jsx";
 
 export default function MyListings() {
-    const myItems = useSelector((state) => state.myitem.items);
+    const myItems = useSelector((state) => state.myitem.itemsByUser);
+    const { isError, message } = useSelector((state) => state.myitem);
+    const currentUser = useSelector((state) => state.user.currentUser);
     const dispatch = useDispatch();
 
-    const handleDelete = (itemId) => {
-        dispatch(deleteItem(itemId));
+    useEffect(() => {
+        if (currentUser.userName) {
+            dispatch(itemsByUserThunk(currentUser.userName));
+        }
+    }, [dispatch, currentUser.userName]);
+
+    if (!currentUser.userName) {
+        return <p>Please <Link to="/login">login</Link> to see your listings.</p>;
+    }
+
+    const handleDelete = async (itemId) => {
+        await dispatch(deleteItemThunk({ itemId, owner: currentUser.userName }));
+        await dispatch(itemsByUserThunk(currentUser.userName));
     };
 
     return (
@@ -19,6 +32,8 @@ export default function MyListings() {
                 <h2>My Listings</h2>
                 <Button tag={Link} to="/items/new" color="primary">+ Add Item</Button>
             </div>
+
+            {isError && <Alert color="danger">{message}</Alert>}
 
             <Table striped bordered hover responsive className="bg-white">
                 <thead className="table-dark">
@@ -32,32 +47,32 @@ export default function MyListings() {
                 </thead>
 
                 <tbody>
-                    {myItems
-                        .filter((item) => item.owner === currentUser)
-                        .map((item) => (
-                            <tr key={item.id}>
-                                <td><Link to={"/items/" + item.id}>{item.name}</Link></td>
-                                <td>{item.category}</td>
-                                <td>{item.pricePerDay} OMR</td>
-                                <td>{item.isAvailable ? "Yes" : "No"}</td>
-                                <td>
-                                    <Link
-                                        className="btn btn-primary btn-sm me-2"
-                                        to={"/items/" + item.id + "/edit"}
-                                    >
-                                        Edit
-                                    </Link>
-                                    <button
-                                        className="btn btn-danger btn-sm"
-                                        onClick={() => handleDelete(item.id)}
-                                    >
-                                        Delete
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
+                    {myItems.map((item) => (
+                        <tr key={item._id}>
+                            <td><Link to={"/items/" + item._id}>{item.name}</Link></td>
+                            <td>{item.category}</td>
+                            <td>{item.pricePerDay} OMR</td>
+                            <td>{item.isAvailable ? "Yes" : "No"}</td>
+                            <td>
+                                <Link
+                                    className="btn btn-primary btn-sm me-2"
+                                    to={"/items/" + item._id + "/edit"}
+                                >
+                                    Edit
+                                </Link>
+                                <button
+                                    className="btn btn-danger btn-sm"
+                                    onClick={() => handleDelete(item._id)}
+                                >
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
                 </tbody>
             </Table>
+
+            {myItems.length === 0 && <p>You have no items yet.</p>}
         </div>
     );
 }

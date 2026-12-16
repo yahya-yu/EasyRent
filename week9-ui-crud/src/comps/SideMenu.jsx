@@ -1,9 +1,19 @@
 
-import { Link, NavLink as RouterLink } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, NavLink as RouterLink, useNavigate } from "react-router-dom";
 import { Button, Nav, NavItem, NavLink } from "reactstrap";
-import { currentUser } from "../data/sampleData.jsx";
+import { logout } from "../slice/userSlice.jsx";
 
 export default function SideMenu() {
+    const currentUser = useSelector((state) => state.user.currentUser);
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        dispatch(logout());
+        navigate("/login");
+    };
+
     return (
         <div>
             <Link to="/" className="logo">EasyRent</Link>
@@ -33,10 +43,18 @@ export default function SideMenu() {
             </Nav>
 
             <div className="mt-5">
-                <p className="fw-bold">Hi, {currentUser}</p>
-                <Button tag={Link} to="/login" color="primary" outline size="sm">
-                    Login
-                </Button>
+                {currentUser.userName ? (
+                    <div>
+                        <p className="fw-bold">Hi, {currentUser.userName}</p>
+                        <Button color="primary" outline size="sm" onClick={handleLogout}>
+                            Logout
+                        </Button>
+                    </div>
+                ) : (
+                    <Button tag={Link} to="/login" color="primary" outline size="sm">
+                        Login
+                    </Button>
+                )}
             </div>
         </div>
     );
