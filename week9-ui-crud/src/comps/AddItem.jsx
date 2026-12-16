@@ -28,6 +28,8 @@ export default function AddItem() {
         isAvailable: true,
         locationName: "",
         imageUrl: "",
+        lat: null,
+        lng: null,
     };
 
     const handleSave = async (values) => {

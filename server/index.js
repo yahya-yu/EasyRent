@@ -88,6 +88,12 @@ const checkItem = async (item) => {
     if (!item.locationName || item.locationName.trim() === "") errors.push("Location is required.")
     if (!conditions.includes(item.condition)) errors.push("Condition must be New, Like New, Good or Fair.")
     if (typeof item.pricePerDay !== "number" || item.pricePerDay <= 0) errors.push("Price per day must be a number bigger than 0.")
+    if (item.lat != null || item.lng != null) {
+        if (typeof item.lat !== "number" || item.lat < -90 || item.lat > 90 ||
+            typeof item.lng !== "number" || item.lng < -180 || item.lng > 180) {
+            errors.push("Location coordinates are not valid.")
+        }
+    }
     const category = await categoryModel.findOne({ name: item.category, isActive: true })
     if (!category) errors.push("Category does not exist.")
     return errors
