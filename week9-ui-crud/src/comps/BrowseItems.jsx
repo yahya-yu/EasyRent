@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useSearchParams } from "react-router-dom";
 import { Col, Input, Row } from "reactstrap";
 import { getCategoriesThunk, getItemsThunk } from "../slice/itemSlice.jsx";
 import ItemCard from "./ItemCard";
@@ -9,7 +10,8 @@ export default function BrowseItems() {
     const myItems = useSelector((state) => state.myitem.items);
     const categories = useSelector((state) => state.myitem.categories);
     const dispatch = useDispatch();
-    const [search, setSearch] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+    const search = searchParams.get("search") || "";
     const [category, setCategory] = useState("");
 
     useEffect(() => {
@@ -32,7 +34,7 @@ export default function BrowseItems() {
                         type="text"
                         placeholder="Search by name"
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={(e) => setSearchParams(e.target.value ? { search: e.target.value } : {}, { replace: true })}
                     />
                 </Col>
                 <Col md="4">

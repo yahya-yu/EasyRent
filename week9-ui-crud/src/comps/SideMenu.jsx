@@ -1,22 +1,42 @@
 
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, NavLink as RouterLink, useNavigate } from "react-router-dom";
-import { Button, Nav, NavItem, NavLink } from "reactstrap";
+import { Button, Form, Input, Nav, NavItem, NavLink } from "reactstrap";
 import { logout } from "../slice/userSlice.jsx";
 
 export default function SideMenu() {
     const currentUser = useSelector((state) => state.user.currentUser);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [search, setSearch] = useState("");
 
     const handleLogout = () => {
         dispatch(logout());
         navigate("/login");
     };
 
+    const handleSearch = (e) => {
+        e.preventDefault();
+        navigate("/browse?search=" + encodeURIComponent(search.trim()));
+        setSearch("");
+    };
+
     return (
         <div>
             <Link to="/" className="logo">EasyRent</Link>
+
+            <Form className="d-flex mt-3" role="search" onSubmit={handleSearch}>
+                <Input
+                    type="search"
+                    placeholder="Search items"
+                    aria-label="Search items"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="me-2"
+                />
+                <Button color="primary" type="submit">Go</Button>
+            </Form>
 
             <Nav vertical pills className="mt-4">
                 <NavItem>
