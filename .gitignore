@@ -3,7 +3,6 @@ node_modules/
 
 # Build output
 dist/
-backend/public/
 
 # Environment files (real secrets must never be committed)
 .env

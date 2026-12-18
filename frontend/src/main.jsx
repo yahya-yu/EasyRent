@@ -1,19 +1,16 @@
-// Starts React. <Provider> gives every component access to the Redux store,
-// <BrowserRouter> lets us have pages with different URLs.
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { BrowserRouter } from 'react-router-dom';
-import { store } from './store/store.js';
-import App from './App.jsx';
-import './App.css';
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { BrowserRouter } from "react-router-dom"
+import App from "./App.jsx"
+import { Provider } from "react-redux"
+import myStore from "./store/store.jsx"
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <App />
-      </BrowserRouter>
-    </Provider>
-  </React.StrictMode>
-);
+createRoot(document.getElementById("root")).render(
+    <StrictMode>
+        <Provider store={myStore}>
+            <BrowserRouter>
+                <App />
+            </BrowserRouter>
+        </Provider>
+    </StrictMode>,
+)

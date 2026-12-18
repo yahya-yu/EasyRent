@@ -1,40 +1,47 @@
-// App: the navigation bar plus the list of pages (routes).
-import { Routes, Route, Link } from 'react-router-dom';
-import Navbar from './components/Navbar.jsx';
-import ProtectedRoute from './components/ProtectedRoute.jsx';
-import HomePage from './pages/HomePage.jsx';
-import BrowsePage from './pages/BrowsePage.jsx';
-import ItemDetailsPage from './pages/ItemDetailsPage.jsx';
-import AddItemPage from './pages/AddItemPage.jsx';
-import EditItemPage from './pages/EditItemPage.jsx';
-import MyListingsPage from './pages/MyListingsPage.jsx';
-import RentalRequestsPage from './pages/RentalRequestsPage.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import RegisterPage from './pages/RegisterPage.jsx';
-import NearbyPage from './pages/NearbyPage.jsx';
-import AboutPage from './pages/AboutPage.jsx';
 
-export default function App() {
-  return (
-    <>
-      <Navbar />
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/browse" element={<BrowsePage />} />
-          <Route path="/nearby" element={<NearbyPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/items/new" element={<ProtectedRoute><AddItemPage /></ProtectedRoute>} />
-          <Route path="/items/:id" element={<ItemDetailsPage />} />
-          <Route path="/items/:id/edit" element={<ProtectedRoute><EditItemPage /></ProtectedRoute>} />
-          <Route path="/my-listings" element={<ProtectedRoute><MyListingsPage /></ProtectedRoute>} />
-          <Route path="/requests" element={<ProtectedRoute><RentalRequestsPage /></ProtectedRoute>} />
-          <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
-        </Routes>
-      </main>
-      <footer className="footer">EasyRent · CSSE4103 college project · 2026</footer>
-    </>
-  );
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+import { Col, Container, Row } from "reactstrap";
+import { Route, Routes } from "react-router-dom";
+import SideMenu from "./comps/SideMenu";
+import Home from "./comps/Home";
+import BrowseItems from "./comps/BrowseItems";
+import ItemDetails from "./comps/ItemDetails";
+import AddItem from "./comps/AddItem";
+import EditItem from "./comps/EditItem";
+import MyListings from "./comps/MyListings";
+import RentalRequests from "./comps/RentalRequests";
+import Login from "./comps/Login";
+import Register from "./comps/Register";
+import About from "./comps/About";
+import Nearby from "./comps/Nearby";
+
+function App() {
+    return (
+        <Container fluid className="min-vh-100">
+            <Row className="min-vh-100">
+                <Col md="3" lg="2" className="side-menu p-3">
+                    <SideMenu />
+                </Col>
+
+                <Col md="9" lg="10" className="page p-4">
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/browse" element={<BrowseItems />} />
+                        <Route path="/nearby" element={<Nearby />} />
+                        <Route path="/items/new" element={<AddItem />} />
+                        <Route path="/items/:id" element={<ItemDetails />} />
+                        <Route path="/items/:id/edit" element={<EditItem />} />
+                        <Route path="/my-listings" element={<MyListings />} />
+                        <Route path="/requests" element={<RentalRequests />} />
+                        <Route path="/login" element={<Login />} />
+                        <Route path="/register" element={<Register />} />
+                        <Route path="/about" element={<About />} />
+                    </Routes>
+                </Col>
+            </Row>
+        </Container>
+    );
 }
+
+export default App;
