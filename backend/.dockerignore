@@ -1,3 +1,4 @@
-# Files that must NOT be copied into the image
 node_modules
+npm-debug.log
+.git
 .env

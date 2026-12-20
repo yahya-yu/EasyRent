@@ -27,6 +27,7 @@ The API runs on a free plan and sleeps when nobody uses it. The first visit can 
 
 ```
 EasyRent/
+├── docker-compose.yml  starts the backend and frontend together
 ├── backend/
 │   ├── index.js        all API routes, validation and business rules
 │   ├── models/         user, item, category, rentalRequest
@@ -97,21 +98,21 @@ npm run seed
 
 ## Run with Docker
 
-Create `backend/.env` first, then run these commands from the main folder:
+Create `backend/.env` first, then run this command from the main folder:
 
 ```
-docker build -t easyrent-backend ./backend
-docker build -t easyrent-frontend ./frontend
-docker run -d -p 5000:5000 --env-file backend/.env --name easyrent-backend easyrent-backend
-docker run -d -p 8080:80 --name easyrent-frontend easyrent-frontend
+docker compose up -d --build
 ```
 
-Open http://localhost:8080
+It starts two containers: `easyrent-server` (Express) and `easyrent-client` (React website on nginx).
 
-To stop and remove the containers:
+- Website: http://localhost:4000
+- Server: http://localhost:5000
+
+To stop them:
 
 ```
-docker rm -f easyrent-backend easyrent-frontend
+docker compose down
 ```
 
 ## Tests
@@ -127,6 +128,7 @@ npm test
 | `ItemCard.test.jsx` | Item details, the link, and the "Not available" label |
 | `ItemForm.test.jsx` | Categories load, an empty form is refused, a filled form sends the right values |
 | `Login.test.jsx` | Wrong password message, and a correct login |
+| `Register.test.jsx` | Different passwords and short passwords are refused |
 | `Nearby.test.jsx` | Nearest items come first, and the message when location is blocked |
 | `NavbarSearch.test.jsx` | Searching from the menu shows only matching items |
 

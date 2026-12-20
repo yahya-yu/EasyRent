@@ -1,0 +1,18 @@
+services:
+  server:
+    build: ./backend
+    container_name: easyrent-server
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5000:5000"
+
+  client:
+    build: ./frontend
+    container_name: easyrent-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "4000:80"
