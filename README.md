@@ -104,7 +104,7 @@ Create `backend/.env` first, then run this command from the main folder:
 docker compose up -d --build
 ```
 
-It starts two containers: `easyrent-server` (Express) and `easyrent-client` (React website on nginx).
+It starts two containers: `backend` (Express) and `frontend` (React website on nginx).
 
 - Website: http://localhost:4000
 - Server: http://localhost:5000
