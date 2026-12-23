@@ -1,10 +1,10 @@
-
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Alert, Button, Card, CardBody, CardImg, Col, FormGroup, Input, Label, Row, Spinner, Table } from "reactstrap";
 import { deleteItemThunk, loadItemThunk } from "../slice/itemSlice.jsx";
 import { addRequestThunk, resetRequestStatus } from "../slice/requestSlice.jsx";
+import PaymentCard from "./PaymentCard";
 
 export default function ItemDetails() {
     const { id } = useParams();
@@ -16,6 +16,8 @@ export default function ItemDetails() {
     const navigate = useNavigate();
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [showPayment, setShowPayment] = useState(false);
+    const [dateError, setDateError] = useState("");
 
     useEffect(() => {
         dispatch(resetRequestStatus());
@@ -37,6 +39,18 @@ export default function ItemDetails() {
         }
     };
 
+    // Send Request button: check the dates, then show the payment card
+    const handleShowPayment = () => {
+        dispatch(resetRequestStatus());
+        if (!startDate || !endDate || startDate >= endDate) {
+            setDateError("Please choose a start date before the end date.");
+            return;
+        }
+        setDateError("");
+        setShowPayment(true);
+    };
+
+    // Pay button: send the request (without the card details)
     const handleRequest = async () => {
         const result = await dispatch(addRequestThunk({
             itemId: item._id,
@@ -44,6 +58,7 @@ export default function ItemDetails() {
             startDate,
             endDate,
         }));
+        setShowPayment(false);
         if (addRequestThunk.fulfilled.match(result)) {
             setStartDate("");
             setEndDate("");
@@ -101,6 +116,7 @@ export default function ItemDetails() {
                         <div>
                             <h4>Request to Rent</h4>
                             {requestState.isError && <Alert color="danger">{requestState.message}</Alert>}
+                            {dateError && <Alert color="danger">{dateError}</Alert>}
                             {requestState.isSuccess && <Alert color="success">{requestState.message}</Alert>}
                             <FormGroup>
                                 <Label for="startDate">Start Date</Label>
@@ -122,9 +138,13 @@ export default function ItemDetails() {
                                     onChange={(e) => setEndDate(e.target.value)}
                                 />
                             </FormGroup>
-                            <Button color="primary" onClick={handleRequest}>
-                                {requestState.isLoading ? <Spinner size="sm" /> : "Send Request"}
-                            </Button>
+                            {showPayment ? (
+                                <PaymentCard onPay={handleRequest} onCancel={() => setShowPayment(false)} />
+                            ) : (
+                                <Button color="primary" onClick={handleShowPayment}>
+                                    {requestState.isLoading ? <Spinner size="sm" /> : "Send Request"}
+                                </Button>
+                            )}
                         </div>
                     )}
                 </Card>
